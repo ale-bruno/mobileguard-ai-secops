@@ -1,0 +1,37 @@
+name: Mobile AI-SecOps Pipeline
+
+on:
+  pull_request:
+    branches: [ "main", "develop" ]
+  push:
+    branches: [ "main" ]
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      # 1. PASSO TRADICIONAL: Roda o Semgrep usando Docker para caçar falhas conhecidas
+      - name: Run Semgrep Security Scan
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/src" returntocorp/semgrep semgrep --config=auto --error
+
+      # 2. PASSO COGNITIVO (IA): Configura o ambiente para rodar o Script de Prompt Engineering
+      - name: Set up Python Environment
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install Dependencies
+        run: pip install google-genai
+
+      - name: Run AI-Powered AppSec Audit
+        env:
+          # Você vai gerar uma chave gratuita no Google AI Studio e salvar nos Secrets do GitHub
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }} 
+        run: |
+          python security-audit/scanner.py app/VulnerableActivity.kt
