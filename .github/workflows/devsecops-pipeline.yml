@@ -34,4 +34,5 @@ jobs:
           # Você vai gerar uma chave gratuita no Google AI Studio e salvar nos Secrets do GitHub
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }} 
         run: |
+          # Passamos a variável de ambiente para o terminal rodar o Python
           python security-audit/scanner.py app/VulnerableActivity.kt
