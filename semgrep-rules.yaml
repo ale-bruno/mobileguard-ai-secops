@@ -1,0 +1,7 @@
+rules:
+  - id: android-log-leak-generic
+    pattern: Log.d(...)
+    message: "🚨 [AppSec Alert] Found Log.d in source code!"
+    languages: [generic]
+    severity: WARNING
+

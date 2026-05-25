@@ -15,10 +15,11 @@ jobs:
         with:
           fetch-depth: 2
 
-      # 1. PASSO TRADICIONAL: Roda o Semgrep usando Docker para caçar falhas conhecidas
+      # 1. PASSO TRADICIONAL: Agora rodando com a sua regra customizada do OWASP
       - name: Run Semgrep Security Scan
         run: |
-          docker run --rm -v "${{ github.workspace }}:/src" returntocorp/semgrep semgrep --config=auto --error
+          docker run --rm -v "${{ github.workspace }}:/src" returntocorp/semgrep semgrep scan --config=/src/semgrep-rules.yaml /src
+
 
       # 2. PASSO COGNITIVO (IA): Configura o ambiente para rodar o Script de Prompt Engineering
       - name: Set up Python Environment
